@@ -25,8 +25,14 @@ $listings = $stmt->fetchALL();
     <header>
         <h1><a href="index.php" class="logo">PartMatch</a></h1>
         <nav>
-            <a href="login.php">Create Listing</a>
-            <a href="login.php">Profile</a>
+            <a href="create_listing.php">Create Listing</a>
+            <a href="profile.php">Profile</a>
+            <?php if (is_admin()) { ?><a href="admin.php">Admin</a><?php } ?>
+            <?php if(is_logged_in()){ ?>
+                <a href="logout.php">Log out</a>
+            <?php } else { ?>
+                <a href="login.php">Log in</a>
+            <?php } ?> 
         </nav>
     </header>
 

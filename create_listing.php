@@ -1,7 +1,7 @@
 
 <?php
-
 require_once "db.php";
+require_login(); //must be logged in to use this pag;
 
 $message = "";
 //getting parts for the dorpdown list for part pick
@@ -103,7 +103,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-
 ?>
 
 

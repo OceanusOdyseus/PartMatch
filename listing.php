@@ -89,6 +89,8 @@ if($listing){
                         <p>Email: <?php echo input($contact["email"]); ?></p>
                         <p>Phone: <?php echo input($contact["phone"]); ?></p>
                     </div>
+                <?php } elseif(!is_logged_in()){ ?>
+                    <p><a href="login.php">Log in</a> to see the seller's contact information.
                 <?php } else { ?>
                     <form method="POST" action="listing.php?id=<?php echo (int)$listing["listing_id"]; ?>">
                         <button type="submit" name="get_contact" value="1">Get Contact</button>

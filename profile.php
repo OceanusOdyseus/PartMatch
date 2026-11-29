@@ -1,5 +1,6 @@
 <?php
 require_once "db.php";
+require_login(); //must be logged in to see this page
 
 $message = "";
 

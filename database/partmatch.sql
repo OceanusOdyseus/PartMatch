@@ -28,11 +28,13 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE users(
-  user_id INT PRIMARY KEY,
+  user_id INT PRIMARY KEY AUTO_INCREMENT
   username VARCHAR(60) NOT NULL,
   email VARCHAR(120) NOT NULL,
   phone VARCHAR(30) NOT NULL,
-  location VARCHAR(100) NOT NULL
+  location VARCHAR(100) NOT NULL,
+  password_hash VARCHAR(255) NULL,
+  is_admin TINYINT(1) NOT NULL DEFAULT 0
 );
 
 --
@@ -129,12 +131,12 @@ INSERT INTO parts (part_id, name, category, brand, socket, memory_type, power_wa
 --
 -- Dumping data for table `users`
 --
-INSERT INTO users (user_id, username, email, phone, location) VALUES
-(101, 'Nicholas Born', 'Born2BGreat@example.com', '243-0943', 'Maple Grove, Minnesota'),
-(102, 'Jordan Michael', 'jordan2Be@example.edu', '672,9021', 'Chicago, Illinios'),
-(103, 'Cash Money', 'rich2rags@example.com', '907-8742', 'Los Angeles, California'),
-(104, 'Henry Holiday', 'HenryHoliday2@example.com', '987-234', 'Richmond, Virginia'),
-(105, 'Leclerc Rozman', 'F1enjoyer294@example.com', '169-3215', 'Portland, Oregon');
+INSERT INTO users (user_id, username, email, phone, location, password_hash, is_admin) VALUES
+(101, 'Nicholas Born', 'Born2BGreat@example.com', '243-0943', 'Maple Grove, Minnesota', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
+(102, 'Jordan Michael', 'jordan2Be@example.edu', '672,9021', 'Chicago, Illinios', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
+(103, 'Cash Money', 'rich2rags@example.com', '907-8742', 'Los Angeles, California', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
+(104, 'Henry Holiday', 'HenryHoliday2@example.com', '987-234', 'Richmond, Virginia', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 1),
+(105, 'Leclerc Rozman', 'F1enjoyer294@example.com', '169-3215', 'Portland, Oregon', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0);
 
 --
 -- Dumping data for table `listings` (USED AI to generate listings)

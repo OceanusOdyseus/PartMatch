@@ -1,12 +1,40 @@
 
 <?php
-
 $host = "localhost";
 $dbname = "partmatch";
 $username = "root";
 $password = "";
 
-define("CURRENT_USER_ID", 104);
+if(session_status() === PHP_SESSION_NONE){
+    session_start();
+}
+
+define("CURRENT_USER_ID", (int)($_SESSION["user_id"] ?? 0));
+
+function is_logged_in(): bool{
+    return CURRENT_USER_ID > 0;
+}
+
+function is_admin(): bool{
+    return !empty($_SESSION["is_admin"]);
+}
+
+function require_login(): void{
+    if(!is_logged_in()){
+        header("Location: login.php");
+        exit;
+    }
+}
+
+//only admins can see the page
+function require_admin(): void{
+    require_login();
+    if (!is_admin()) {
+        http_response_code(403);
+        die("Admins only.");
+    }
+}
+
 
 const CATEGORIES = ["CPU", "GPU", "Motherboard", "RAM", "PSU", "Storage"];
 const CONDITIONS = ["new-in-box" => "New in Box", "used" => "Used", "broken" => "Broken"];
@@ -107,5 +135,4 @@ function compat_notification(?bool $compatible): string{
     }
     return "";
 }
-
 ?>
