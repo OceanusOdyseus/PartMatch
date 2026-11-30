@@ -127,7 +127,7 @@ $users = $pdo->query(
                             <td><?php echo (int)$part["listing_count"]; ?></td>
                             <td>
                                 <?php if((int)$part["listing_count"] === 0){ ?>
-                                    <form method="POST" action="removePart.php" onsubmit="return confirm('Remove this part?');">
+                                    <form method="POST" action="deletePart.php" onsubmit="return confirm('Remove this part?');">
                                         <button type="submit" name="deletePart" value="<?php echo (int)$part["part_id"]; ?>">Remove</button>
                                     </form>
                                 <?php } else { ?>

@@ -2,11 +2,11 @@
 require_once "db.php";
 require_admin();
 
-if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_part"])){
-    $partId = (int)$_POST["delete_part"];
+if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["deletePart"])){
+    $partId = (int)$_POST["deletePart"];
 
     $used = $pdo->prepare("SELECT COUNT(*) FROM listings WHERE part_id = ?");
-    $used->execute([$partID]);
+    $used->execute([$partId]);
 
     if($used->fetchColumn() > 0){
         $_SESSION["admin_message"] = "That part is used by listings.";
