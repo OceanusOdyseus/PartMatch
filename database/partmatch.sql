@@ -129,14 +129,14 @@ INSERT INTO parts (part_id, name, category, brand, socket, memory_type, power_wa
 
 
 --
--- Dumping data for table `users` ADMIN is henry holiday, The password for all of the users is password123
+-- Dumping data for table `users` ADMIN is henry holiday(USERID 104), The password for all of the users is PartMatch123 
 --
 INSERT INTO users (user_id, username, email, phone, location, password_hash, is_admin) VALUES
-(101, 'Nicholas Born', 'Born2BGreat@example.com', '243-0943', 'Maple Grove, Minnesota', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
-(102, 'Jordan Michael', 'jordan2Be@example.edu', '672,9021', 'Chicago, Illinios', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
-(103, 'Cash Money', 'rich2rags@example.com', '907-8742', 'Los Angeles, California', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
-(104, 'Henry Holiday', 'HenryHoliday2@example.com', '987-234', 'Richmond, Virginia', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 1),
-(105, 'Leclerc Rozman', 'F1enjoyer294@example.com', '169-3215', 'Portland, Oregon', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0);
+(101, 'Nicholas Born', 'Born2BGreat@example.com', '243-0943', 'Maple Grove, Minnesota', '$2y$10$vXhXTWUgsW0itklo2mTJWu1GMPMaNXpKNmlfmKAjEFLSGwNQdNKEO', 0),
+(102, 'Jordan Michael', 'jordan2Be@example.edu', '672,9021', 'Chicago, Illinios', '$2y$10$vXhXTWUgsW0itklo2mTJWu1GMPMaNXpKNmlfmKAjEFLSGwNQdNKEO', 0),
+(103, 'Cash Money', 'rich2rags@example.com', '907-8742', 'Los Angeles, California', '$2y$10$vXhXTWUgsW0itklo2mTJWu1GMPMaNXpKNmlfmKAjEFLSGwNQdNKEO', 0),
+(104, 'Henry Holiday', 'HenryHoliday2@example.com', '987-234', 'Richmond, Virginia', '$2y$10$vXhXTWUgsW0itklo2mTJWu1GMPMaNXpKNmlfmKAjEFLSGwNQdNKEO', 1),
+(105, 'Leclerc Rozman', 'F1enjoyer294@example.com', '169-3215', 'Portland, Oregon', '$2y$10$vXhXTWUgsW0itklo2mTJWu1GMPMaNXpKNmlfmKAjEFLSGwNQdNKEO', 0);
 
 --
 -- Dumping data for table `listings` (USED AI to generate listings)

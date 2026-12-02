@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             $message = "That username or email is already taken";
         }else{
             $stmt = $pdo->prepare("INSERT INTO users(username, email, phone, location, password_hash) VALUES (?,?,?,?,?)");
-            $stmt->execute([$username, $email, $phone, $location, password_hash($password, PASSWORD_DEFAULT)]);
+            $stmt->execute([$username, $email, $phone, $location, password_hash($password, PASSWORD_DEFAULT)]);//Hashes the password and saves it to the database
 
             session_regenerate_id(true);
             $_SESSION["user_id"] = (int)$pdo->lastInsertId();

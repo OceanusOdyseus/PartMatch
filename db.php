@@ -9,6 +9,7 @@ if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
 
+
 define("CURRENT_USER_ID", (int)($_SESSION["user_id"] ?? 0));
 
 function is_logged_in(): bool{
@@ -19,6 +20,7 @@ function is_admin(): bool{
     return !empty($_SESSION["is_admin"]);
 }
 
+//sends the user to login page if they are not logged in
 function require_login(): void{
     if(!is_logged_in()){
         header("Location: login.php");
@@ -54,9 +56,9 @@ try {
         $password
     );
 
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);//throw exceptions if something goes wrong with the database
 
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);//return the data in array and label them by column name
 
 } catch (PDOException $e) {
 

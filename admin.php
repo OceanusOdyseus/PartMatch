@@ -5,6 +5,7 @@ require_admin();
 $message = $_SESSION["admin_message"] ?? "";
 unset($_SESSION["admin_message"]);
 
+//starts from the lsiting table and looks up the listing's parts to get the part name and then look up the user for the username.
 $listings = $pdo->query(
     "SELECT l.listing_id, l.asking_price, l.status, l.date_time, p.name, u.username
     FROM listings l
@@ -12,6 +13,7 @@ $listings = $pdo->query(
     JOIN users u ON u.user_id = l.seller_id
     ORDER BY l.date_time DESC")->fetchAll();
 
+//starts at he parts table and matches each part to the lsiting and group them into one row and count how many parts is used by each listing.
 $parts = $pdo->query(
     "SELECT p.part_id, p.name, p.category, p.brand, COUNT(l.listing_id) AS listing_count
     FROM parts p
@@ -19,6 +21,7 @@ $parts = $pdo->query(
     GROUP BY p.part_id, p.name, p.category, p.brand
     ORDER BY p.category, p.name")->fetchAll();
 
+//starts at user table and matches the user with the seller id to count listings.
 $users = $pdo->query(
     "SELECT u.user_id, u.username, u.email, u.is_admin, COUNT(l.listing_id) AS listing_count
     FROM users u

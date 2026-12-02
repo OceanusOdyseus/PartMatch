@@ -8,7 +8,7 @@ $stmt->execute([$id]);
 $image = $stmt->fetchColumn();
 
 if (!$image) {
-    http_response_code(404);
+    http_response_code(404);//gives the browser a error saying the image is not found.
     exit;
 }
 
