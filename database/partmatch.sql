@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE users(
-  user_id INT PRIMARY KEY AUTO_INCREMENT
+  user_id INT PRIMARY KEY AUTO_INCREMENT,
   username VARCHAR(60) NOT NULL,
   email VARCHAR(120) NOT NULL,
   phone VARCHAR(30) NOT NULL,
