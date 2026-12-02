@@ -129,7 +129,7 @@ INSERT INTO parts (part_id, name, category, brand, socket, memory_type, power_wa
 
 
 --
--- Dumping data for table `users`
+-- Dumping data for table `users` ADMIN is henry holiday, The password for all of the users is password123
 --
 INSERT INTO users (user_id, username, email, phone, location, password_hash, is_admin) VALUES
 (101, 'Nicholas Born', 'Born2BGreat@example.com', '243-0943', 'Maple Grove, Minnesota', '$2y$10$26N1hJ3uVdqtBGznAmaMnOUet8twOYwkU9Cg79r37veJtKMG1Y232', 0),
